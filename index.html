@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Test</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  color: white;
+  text-align: center;
+  font-size: 30px;
+}
+
+.rose {
+  position: absolute;
+  top: -20px;
+  font-size: 30px;
+  animation: fall 5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+</head>
+<body>
+
+<div style="margin-top: 40vh;">
+Happy Rose Day Maya ❤️
+</div>
+
+<script>
+function createRose() {
+  const rose = document.createElement("div");
+  rose.className = "rose";
+  rose.innerHTML = "🌹";
+  rose.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(rose);
+
+  setTimeout(() => {
+    rose.remove();
+  }, 5000);
+}
+
+setInterval(createRose, 500);
+</script>
+
+</body>
+</html>
